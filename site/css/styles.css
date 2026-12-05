@@ -476,13 +476,13 @@ main{display:block;overflow-x:clip}
 
 @container site (max-width:700px){
  .shop{margin-top:22px}
- .shop-tabs{margin:0 -20px;padding:0 20px 4px}
+ .shop-tabs{margin:0;padding:2px 2px 4px}
  .shop-panel{border-radius:22px}
- .shop-photo{height:140px}
- .shop-content{padding:16px;gap:12px}
- .shop-content h3{font-size:22px}
- .shop-say{font-size:14px}
- .site .shop-pills a{font-size:14px;min-height:40px;padding:6px 14px}
+ .shop-photo{height:clamp(230px,62vw,320px)}
+ .shop-content{padding:18px 16px 20px;gap:10px}
+ .shop-content h3{font-size:20px}
+ .shop-say{font-size:13.5px;line-height:1.45}
+ .site .shop-pills a{font-size:13.5px;min-height:38px;padding:6px 13px}
 }
 
 /* =========================================================
@@ -610,16 +610,19 @@ main{display:block;overflow-x:clip}
 
 /* ---- Vídeos: carrossel horizontal moderno com play customizado ---- */
 .insta .reels-wrap{position:relative;margin-top:40px}
-.insta .reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-  max-width:none;margin:0;padding:6px 2px;scrollbar-width:none;-ms-overflow-style:none}
+.insta .reels{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  touch-action:pan-x;max-width:none;margin:0;padding:6px 2px;scrollbar-width:none;-ms-overflow-style:none}
 .insta .reels::-webkit-scrollbar{display:none}
 .insta .reel{position:relative;flex:0 0 clamp(208px,22vw,240px);padding-top:0;scroll-snap-align:start;
   border-radius:22px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .insta .reel:nth-child(even){padding-top:0}
 .insta .reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0A3A1E;
   box-shadow:0 26px 54px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08) inset}
-.insta .reel:hover{transform:translateY(-6px)}
-.insta .reel:hover video{box-shadow:0 36px 66px -28px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.14) inset}
+/* levantar só com mouse (no toque o card não deve subir/descer ao arrastar) */
+@media (pointer:fine){
+  .insta .reel:hover{transform:translateY(-6px)}
+  .insta .reel:hover video{box-shadow:0 36px 66px -28px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.14) inset}
+}
 /* setas do carrossel (só com mouse) */
 .reels-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;display:none;place-items:center;
   width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,0,0,.06);cursor:pointer;color:#033D1D;
@@ -650,3 +653,10 @@ main{display:block;overflow-x:clip}
 /* ---- Ondas entre seções (fluidez, menos "quadradão") ---- */
 .wave-sep{line-height:0;width:100%;overflow:hidden;pointer-events:none}
 .wave-sep svg{display:block;width:100%;height:clamp(42px,6vw,92px)}
+
+/* ---- "Direto da loja" no mobile: arrastar com o dedo (auto-scroll via JS) ---- */
+@container site (max-width:760px){
+  .tour .lane-touch{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}
+  .tour .lane-touch::-webkit-scrollbar{display:none}
+  .tour .lane-touch .track{animation:none;width:max-content}
+}

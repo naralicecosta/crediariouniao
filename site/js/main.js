@@ -119,6 +119,36 @@ const MENSAGENS = {
     atualizar();
   }
 
+  // "Direto da loja" (marquee): no celular dá pra arrastar com o dedo e o movimento
+  // sozinho retoma uns instantes depois que o dedo solta.
+  const mqToque = window.matchMedia('(max-width: 760px)');
+  function iniciarMarqueeToque() {
+    if (!mqToque.matches) return;
+    $$('.tour .lane').forEach((lane) => {
+      if (lane.dataset.toque || !lane.offsetParent) return; // ignora as ocultas
+      lane.dataset.toque = '1';
+      lane.classList.add('lane-touch');
+      let pausado = false;
+      let timer;
+      const vel = 0.5;
+      function passo() {
+        const meio = lane.scrollWidth / 2; // conteúdo é duplicado 2x
+        if (!pausado && meio > 0) {
+          lane.scrollLeft += vel;
+          if (lane.scrollLeft >= meio) lane.scrollLeft -= meio;
+        }
+        requestAnimationFrame(passo);
+      }
+      lane.addEventListener('touchstart', () => { pausado = true; clearTimeout(timer); }, { passive: true });
+      const retomar = () => { clearTimeout(timer); timer = setTimeout(() => { pausado = false; }, 1400); };
+      lane.addEventListener('touchend', retomar, { passive: true });
+      lane.addEventListener('touchcancel', retomar, { passive: true });
+      requestAnimationFrame(passo);
+    });
+  }
+  iniciarMarqueeToque();
+  if (mqToque.addEventListener) mqToque.addEventListener('change', iniciarMarqueeToque);
+
   // Abas da seção "Na loja" (conteúdo já vem no HTML; aqui só alternamos o ativo)
   const abas = $$('.shop-tab');
   const paineis = $$('.shop-panel');

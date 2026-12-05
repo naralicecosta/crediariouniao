@@ -112,7 +112,9 @@
     entrar($('.ask'), 'top 88%', function () { return gsap.from('.ask', { y: 24, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }); });
 
     /* ---- Vídeos ---- */
-    entrar($('.reels'), 'top 85%', function () { return gsap.from('.reel', { y: 40, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }); });
+    // Sem deslocamento vertical: o trilho tem overflow-y:hidden, então um "y" residual
+    // cortaria a base dos cards. Entram com fade + leve escala (sem transbordar).
+    entrar($('.reels'), 'top 85%', function () { return gsap.from('.reel', { autoAlpha: 0, scale: 0.9, duration: 0.8, ease: 'power3.out', stagger: 0.1 }); });
 
     /* ---- Quem somos: foto abre com clip-path ---- */
     entrar($('.about-grid'), 'top 80%', function () {
