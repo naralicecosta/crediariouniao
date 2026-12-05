@@ -149,6 +149,43 @@ const MENSAGENS = {
   iniciarMarqueeToque();
   if (mqToque.addEventListener) mqToque.addEventListener('change', iniciarMarqueeToque);
 
+  // Bolinhas (bullets) embaixo dos carrosséis de cards. No CSS só aparecem no celular.
+  function montarBullets(trilho, seletorItem) {
+    if (!trilho) return;
+    const itens = $$(seletorItem, trilho);
+    if (itens.length < 2) return;
+    if (trilho.nextElementSibling && trilho.nextElementSibling.classList.contains('dots-nav')) return;
+    const nav = document.createElement('div');
+    nav.className = 'dots-nav';
+    itens.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot-nav' + (i === 0 ? ' is-on' : '');
+      b.setAttribute('aria-label', 'Ir para o item ' + (i + 1));
+      b.addEventListener('click', () => it.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }));
+      nav.appendChild(b);
+    });
+    trilho.insertAdjacentElement('afterend', nav);
+    const dots = $$('.dot-nav', nav);
+    let raf;
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const centro = trilho.scrollLeft + trilho.clientWidth / 2;
+        let idx = 0, best = Infinity;
+        itens.forEach((it, i) => {
+          const c = it.offsetLeft + it.offsetWidth / 2;
+          const d = Math.abs(c - centro);
+          if (d < best) { best = d; idx = i; }
+        });
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
+      });
+    };
+    trilho.addEventListener('scroll', sync, { passive: true });
+  }
+  montarBullets($('.cats'), '.cat');
+  montarBullets($('.insta .reels'), '.reel');
+
   // Abas da seção "Na loja" (conteúdo já vem no HTML; aqui só alternamos o ativo)
   const abas = $$('.shop-tab');
   const paineis = $$('.shop-panel');

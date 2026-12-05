@@ -98,7 +98,9 @@
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(revelarCabecalhos); else revelarCabecalhos();
 
     /* ---- Categorias: cards entram; fotos abrem em zoom ---- */
-    entrar($('.cats'), 'top 82%', function () { return gsap.from('.cat', { y: 40, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }); });
+    // Sem deslocamento vertical: no celular os cards ficam num carrossel horizontal,
+    // então um "y" residual os cortaria e deixaria arrastar pra cima/baixo. Fade + escala.
+    entrar($('.cats'), 'top 82%', function () { return gsap.from('.cat', { autoAlpha: 0, scale: 0.92, duration: 0.8, ease: 'power3.out', stagger: 0.08 }); });
     $$('.cat-ph img').forEach(function (img) {
       entrar(img, 'top 92%', function () { return gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.2, ease: 'power3.out' }); });
     });

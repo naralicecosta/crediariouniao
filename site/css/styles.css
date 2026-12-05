@@ -147,6 +147,8 @@ body{margin:0}
 
 @container site (max-width:1080px){
  .nav,.hdr .desk{display:none}
+ /* No celular a barra flutuante ganha respiro nas laterais (não cola nas bordas) */
+ .hdr-in{margin-left:14px;margin-right:14px;padding-left:18px;padding-right:12px}
  .mob{display:flex;gap:8px}
  .site .hero h1{font-size:60px}
  .hero-grid,.cond-grid,.about-grid,.faq-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -343,8 +345,9 @@ main{display:block;overflow-x:clip}
  .hero-copy{gap:16px}
  .trust{flex-direction:row;flex-wrap:wrap;gap:6px 16px;padding-top:14px;font-size:14px}
  .hero-visual{padding:50px 0 24px 8px}
- .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -20px 0;padding:0 20px 10px;scroll-padding:0 20px}
+ .cats{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;gap:12px;margin:24px -20px 0;padding:0 20px 10px;scroll-padding:0 20px}
  .cat{flex:0 0 78%;height:360px;scroll-snap-align:start}
+ .cats .cat{animation:none} /* sem reveal com translate vertical: cortaria dentro do carrossel */
  .cat .cat-ph,.c-a .cat-ph{flex:none}
  .cat-body{flex:none;padding:16px 16px 8px}
  .cat-body h3{font-size:20px}
@@ -659,4 +662,16 @@ main{display:block;overflow-x:clip}
   .tour .lane-touch{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}
   .tour .lane-touch::-webkit-scrollbar{display:none}
   .tour .lane-touch .track{animation:none;width:max-content}
+}
+
+/* ---- Bolinhas (bullets) embaixo dos carrosséis de cards no celular ---- */
+.dots-nav{display:none}
+@container site (max-width:700px){
+  .dots-nav{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:16px}
+  .dots-nav .dot-nav{width:7px;height:7px;padding:0;border:0;border-radius:50%;cursor:pointer;
+    background:rgba(3,61,29,.22);transition:width .25s ease,background .25s ease}
+  .dots-nav .dot-nav.is-on{width:20px;border-radius:4px;background:#1D6233}
+  /* seção @crediariouniao tem fundo escuro: bolinhas claras */
+  .insta .dots-nav .dot-nav{background:rgba(255,255,255,.3)}
+  .insta .dots-nav .dot-nav.is-on{background:#00BF62}
 }
