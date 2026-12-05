@@ -1,0 +1,21 @@
+---
+import { NAV } from '../data/content.js';
+import { waLink } from '../data/whatsapp.js';
+import Icon from './Icon.astro';
+const waGeral = waLink('geral');
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="#inicio" aria-label="Crediário União, voltar ao início"><img class="logo" src="/img/logo-crediario-uniao.svg" alt="Crediário União, móveis e eletros" width="1465" height="659" /></a>
+    <nav class="nav" aria-label="Menu principal">{NAV.map((n) => <a href={n.href}>{n.texto}</a>)}</nav>
+    <div class="desk"><a class="btn btn-wa" href={waGeral} data-wa="geral" target="_blank" rel="noopener"><Icon name="wa" /><span>Fale pelo WhatsApp</span></a></div>
+    <div class="mob">
+      <a class="iconbtn wa" href={waGeral} data-wa="geral" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp"><Icon name="wa" /></a>
+      <button type="button" class="iconbtn" aria-label="Abrir ou fechar menu" id="botao-menu" aria-controls="menu-movel" aria-expanded="false">
+        <span class="ic-open"><Icon name="menu-abrir" size={24} /></span>
+        <span class="ic-close" hidden><Icon name="menu-fechar" size={24} /></span>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu-movel" hidden aria-label="Menu móvel">{NAV.map((n) => <a href={n.href}>{n.texto}<Icon name="seta" size={18} /></a>)}<a class="btn btn-wa" href={waGeral} data-wa="geral" target="_blank" rel="noopener"><Icon name="wa" /><span>Fale pelo WhatsApp</span></a></nav>
+</header>

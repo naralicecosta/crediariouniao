@@ -1,0 +1,13 @@
+---
+import { CATEGORIAS } from '../data/content.js';
+import { waLink } from '../data/whatsapp.js';
+import Icon from './Icon.astro';
+---
+<section id="categorias" class="sec">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow"><Icon name="telhado" size={18} /><span>Categorias</span></p><h2>Tudo para sua casa em um só lugar.</h2><p class="sub">Encontre os móveis e eletrodomésticos ideais para cada ambiente.</p></div>
+    <div class="cats">{CATEGORIAS.map((c) => (
+      <article class={`cat ${c.classe}`}><div class="ph cat-ph"><img src={c.img.src} alt={c.img.alt} loading="lazy" width={c.img.w} height={c.img.h} /></div><div class="cat-body"><h3>{c.titulo}</h3><p>{c.texto}</p><a class="link" href={waLink(c.wa)} data-wa={c.wa} target="_blank" rel="noopener" aria-label={`Consultar produtos: ${c.titulo}, pelo WhatsApp`}><span>Consultar produtos</span><Icon name="seta" size={18} /></a></div></article>
+    ))}</div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import { FAQ } from '../data/content.js';
+import Icon from './Icon.astro';
+// As 7 primeiras vão na coluna da esquerda; o resto na direita.
+const col1 = FAQ.slice(0, 7);
+const col2 = FAQ.slice(7);
+---
+<section id="faq" class="sec">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow"><Icon name="telhado" size={18} /><span>FAQ</span></p><h2>Dúvidas frequentes</h2><p class="sub">Não achou sua resposta? Fale com a equipe pelo WhatsApp.</p></div>
+    <div class="faq-cols">
+      <div>{col1.map((f) => (
+        <details class="faq"><summary><h3>{f.p}</h3><span class="plus" aria-hidden="true"></span></summary><p>{f.r}</p></details>
+      ))}</div>
+      <div>{col2.map((f) => (
+        <details class="faq"><summary><h3>{f.p}</h3><span class="plus" aria-hidden="true"></span></summary><p>{f.r}</p></details>
+      ))}</div>
+    </div>
+  </div>
+</section>

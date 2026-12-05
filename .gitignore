@@ -1,0 +1,17 @@
+# Dependências e saída de build
+node_modules/
+dist/
+.astro/
+
+# Ferramentas locais do Claude (inclui as skills baixadas) — NÃO vão para o GitHub
+.claude/
+skills-lock.json
+
+# Pasta de referência (não faz parte do site)
+financeira-premium/
+
+# Logs e temporários
+*.log
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,15 @@
+---
+import { waLink } from '../data/whatsapp.js';
+import Icon from './Icon.astro';
+---
+<section class="band" aria-labelledby="renovar">
+  <svg class="band-roof" viewBox="0 0 400 200" fill="none" aria-hidden="true"><path d="M20 160L200 30l180 130" stroke="#89B93A" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <div class="wrap band-in">
+    <h2 id="renovar">Está pensando em renovar sua casa?</h2>
+    <p>Fale com nossa equipe, conheça nossas opções e encontre as melhores condições para você.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href={waLink('catalogo')} data-wa="catalogo" target="_blank" rel="noopener"><Icon name="wa" /><span>Solicitar catálogo pelo WhatsApp</span></a>
+      <a class="btn btn-ghost" href={waLink('vendedor')} data-wa="vendedor" target="_blank" rel="noopener"><span>Falar com um vendedor</span></a>
+    </div>
+  </div>
+</section>

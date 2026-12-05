@@ -1,0 +1,23 @@
+---
+import { NAV, CATEGORIAS } from '../data/content.js';
+import { ENDERECO, REDES, WHATSAPP } from '../data/site.js';
+import { waLink } from '../data/whatsapp.js';
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-col" style="gap:18px"><img class="logo logo-ftr" src="/img/logo-crediario-uniao.svg" alt="Crediário União, móveis e eletros" width="1465" height="659" /><p style="max-width:300px">Loja de móveis e eletrodomésticos em Natal/RN, com crediário próprio e condições facilitadas.</p></div>
+      <nav class="ftr-col" aria-label="Navegação do rodapé"><h3>Navegação</h3>{NAV.map((n) => <a href={n.href}>{n.texto}</a>)}</nav>
+      <div class="ftr-col"><h3>Categorias</h3>{CATEGORIAS.map((c) => <a href={waLink(c.wa)} data-wa={c.wa} target="_blank" rel="noopener">{c.titulo}</a>)}</div>
+      <div class="ftr-col"><h3>Atendimento</h3>
+        <a href={waLink('geral')} data-wa="geral" target="_blank" rel="noopener">WhatsApp {WHATSAPP.numeroExibicao}</a>
+        <a href={REDES.instagram} target="_blank" rel="noopener">Instagram {REDES.instagramUsuario}</a>
+        <p>{ENDERECO.rua}, {ENDERECO.bairro}, {ENDERECO.cidade} – {ENDERECO.uf}, {ENDERECO.cep}</p>
+        <p>Seg. a sex.: 08:00–12:00 e 14:00–17:20<br />Sábado: 08:00–12:00<br />Domingo e feriados: fechado</p>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>© 2026 Crediário União. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>

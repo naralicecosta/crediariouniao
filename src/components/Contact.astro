@@ -1,0 +1,30 @@
+---
+import { ENDERECO, REDES, HORARIOS, WHATSAPP } from '../data/site.js';
+import { waLink } from '../data/whatsapp.js';
+import Icon from './Icon.astro';
+
+const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ENDERECO.buscaMaps)}`;
+const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(ENDERECO.buscaMaps)}&output=embed`;
+---
+<section id="contato" class="sec contact">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow"><Icon name="telhado" size={18} /><span>Localização e contato</span></p><h2>Venha conhecer o Crediário União.</h2><p class="sub">Móveis e eletrodomésticos em Pajuçara, Zona Norte de Natal.</p></div>
+    <div class="contact-grid">
+      <div class="info">
+        <div><h3>Endereço</h3><address style="font-style:normal">{ENDERECO.rua}, {ENDERECO.bairro}<br />{ENDERECO.cidade} – {ENDERECO.uf}, CEP {ENDERECO.cep}</address></div>
+        <div><h3>Instagram</h3><a href={REDES.instagram} target="_blank" rel="noopener">{REDES.instagramUsuario}</a></div>
+        <div><h3>WhatsApp</h3><a href={waLink('geral')} data-wa="geral" target="_blank" rel="noopener">{WHATSAPP.numeroExibicao}</a></div>
+        <div><h3>Horário de funcionamento</h3>
+          <table class="hours"><tbody>{HORARIOS.map((h) => (
+            <tr><th scope="row">{h.rotulo}</th><td set:html={h.faixas.join('<br>')}></td></tr>
+          ))}</tbody></table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <a class="btn btn-wa" href={waLink('geral')} data-wa="geral" target="_blank" rel="noopener"><Icon name="wa" /><span>Falar pelo WhatsApp</span></a>
+          <a class="btn btn-line" href={mapsDir} target="_blank" rel="noopener"><Icon name="local" /><span>Como chegar</span></a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Mapa: Crediário União em Pajuçara, Natal" src={mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+{
+  "name": "crediario-uniao",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Site institucional do Crediário União — móveis e eletrodomésticos em Natal/RN.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@tailwindcss/vite": "^4.1.13",
+    "astro": "^5.14.0",
+    "motion": "^12.23.0",
+    "tailwindcss": "^4.1.13"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
