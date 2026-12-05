@@ -152,7 +152,7 @@ const MENSAGENS = {
   // Bolinhas (bullets) embaixo dos carrosséis de cards. No CSS só aparecem no celular.
   function montarBullets(trilho, seletorItem) {
     if (!trilho) return;
-    const itens = $$(seletorItem, trilho);
+    const itens = Array.from(trilho.querySelectorAll(seletorItem));
     if (itens.length < 2) return;
     if (trilho.nextElementSibling && trilho.nextElementSibling.classList.contains('dots-nav')) return;
     const nav = document.createElement('div');
@@ -166,15 +166,17 @@ const MENSAGENS = {
       nav.appendChild(b);
     });
     trilho.insertAdjacentElement('afterend', nav);
-    const dots = $$('.dot-nav', nav);
+    const dots = Array.from(nav.querySelectorAll('.dot-nav'));
     let raf;
     const sync = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const centro = trilho.scrollLeft + trilho.clientWidth / 2;
+        const sc = trilho.getBoundingClientRect();
+        const centro = sc.left + sc.width / 2; // centro do carrossel na tela
         let idx = 0, best = Infinity;
         itens.forEach((it, i) => {
-          const c = it.offsetLeft + it.offsetWidth / 2;
+          const r = it.getBoundingClientRect();
+          const c = r.left + r.width / 2;
           const d = Math.abs(c - centro);
           if (d < best) { best = d; idx = i; }
         });
@@ -182,6 +184,7 @@ const MENSAGENS = {
       });
     };
     trilho.addEventListener('scroll', sync, { passive: true });
+    sync();
   }
   montarBullets($('.cats'), '.cat');
   montarBullets($('.insta .reels'), '.reel');
