@@ -201,4 +201,13 @@ const MENSAGENS = {
     paineis.forEach((p) => p.classList.toggle('is-active', p.id === 'painel-' + id));
   }
   abas.forEach((b) => b.addEventListener('click', () => ativarAba(b.dataset.tab)));
+
+  // FAQ: só uma pergunta aberta por vez (ao abrir uma, fecha as demais)
+  const faqs = $$('.faq');
+  faqs.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      faqs.forEach((outro) => { if (outro !== item) outro.open = false; });
+    });
+  });
 })();
