@@ -37,12 +37,15 @@
     one('#loja .ph', { x: -34, y: 0, duration: 0.9 });
     one('#loja .txt', { y: 26 });
 
+    // Filtro da loja
+    one('.store-filter', { y: 18, duration: 0.6 });
+
     // Grades com cascata
-    group('.cat-grid', '.cat', 0.08);
-    group('.hl-grid', '.prod', 0.1);
-    group('.steps', '.step', 0.12);
-    group('.ig-reels', '.reel', 0.07);
+    group('.rev-grid', '.rev', 0.06);
     group('#faq', 'details', 0.05, { y: 20, duration: 0.6 });
+    // Obs.: os reveals por item foram removidos dos blocos interativos
+    // (.steps vira pilha sticky no mobile + borda animada; .ig-reels é
+    // carrossel com snap) para não deixar transform preso desalinhando.
 
     ScrollTrigger.refresh();
   } catch (e) { /* animação é um extra; nunca deve quebrar a página */ }

@@ -1,3 +1,21 @@
 User-agent: *
 Allow: /
-Sitemap: https://crediariouniao.naralicecosta04.workers.dev/sitemap.xml
+Sitemap: https://crediariouniao.com.br/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /

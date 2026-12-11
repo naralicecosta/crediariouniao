@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="216 104 168 252" width="168" height="252" role="img" aria-label="Pin de localização Crediário União">
+<defs>
+  <linearGradient id="pinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E7A38"/><stop offset="1" stop-color="#0F4A1F"/></linearGradient>
+  <radialGradient id="shadowG"><stop offset="0" stop-color="#000" stop-opacity=".30"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="pin">
+  <ellipse cx="300" cy="344" rx="46" ry="12" fill="#7DBB2F" opacity=".28"/>
+  <ellipse cx="300" cy="344" rx="22" ry="6" fill="#7DBB2F" opacity=".55"/>
+  <path d="M300 336C268 292 222 256 222 190A78 78 0 1 1 378 190C378 256 332 292 300 336Z" fill="url(#pinG)" stroke="#0A3A17" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="300" cy="190" r="46" fill="#FFFFFF"/>
+  <path d="M271 196L300 168L329 196" fill="none" stroke="#7DBB2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M279 191V216H321V191" fill="none" stroke="#145A2A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M294 216V202H306V216" fill="none" stroke="#145A2A" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M244 160A62 62 0 0 1 282 126" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+</g>
+</svg>

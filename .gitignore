@@ -2,6 +2,8 @@
 node_modules/
 dist/
 .astro/
+.next/
+src/payload-types.ts
 
 # Ferramentas locais do Claude (inclui as skills baixadas) — NÃO vão para o GitHub
 .claude/
