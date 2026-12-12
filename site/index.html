@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="canonical" href="https://crediariouniao.com.br/" />
 <meta name="theme-color" content="#033D1D" />
-<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <!-- ===== SEO LOCAL ===== -->
 <title>Crediário União · Móveis e Eletros em Natal/RN | Pajuçara</title>
@@ -34,6 +36,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FurnitureStore",
+  "@id": "https://crediariouniao.com.br/#negocio",
   "name": "Crediário União Móveis e Eletros",
   "slogan": "Seu sonho mais perto de você!",
   "url": "https://crediariouniao.com.br/",
@@ -76,12 +79,15 @@
 {"@type":"Question","name":"A entrega é grátis?","acceptedAnswer":{"@type":"Answer","text":"Sim, a entrega é grátis conforme condições da loja. Consulte pelo WhatsApp se o seu endereço é atendido."}},
 {"@type":"Question","name":"A montagem dos móveis é gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sim, a montagem é grátis conforme condições da loja. Confirme os detalhes do produto escolhido com a equipe."}},
 {"@type":"Question","name":"Onde fica a loja?","acceptedAnswer":{"@type":"Answer","text":"Na Av. Moema Tinoco da Cunha Lima, 3175, Pajuçara, Zona Norte de Natal/RN, CEP 59133-090."}},
-{"@type":"Question","name":"Como faço para entrar em contato?","acceptedAnswer":{"@type":"Answer","text":"Pelo WhatsApp, pelo Instagram @crediariouniao ou visitando a loja no endereço acima."}}
+{"@type":"Question","name":"Como faço para entrar em contato?","acceptedAnswer":{"@type":"Answer","text":"Pelo WhatsApp, pelo Instagram @crediariouniao ou visitando a loja no endereço acima."}},
+{"@type":"Question","name":"Como faço para solicitar o catálogo?","acceptedAnswer":{"@type":"Answer","text":"Toque em qualquer botão de WhatsApp deste site e peça o catálogo do ambiente ou produto que você procura."}},
+{"@type":"Question","name":"Como posso consultar a disponibilidade de um produto?","acceptedAnswer":{"@type":"Answer","text":"Nos produtos em destaque, toque no item que você quer e pergunte à equipe pelo WhatsApp."}}
 ]}
 </script>
 
 <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin-400-normal.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin-900-normal.woff2" crossorigin />
+<link rel="preload" as="image" type="image/webp" href="img/fachada-mascote-crediario-uniao-natal.webp" imagesrcset="img/fachada-mascote-crediario-uniao-natal-600.webp 600w, img/fachada-mascote-crediario-uniao-natal.webp 880w" imagesizes="(max-width:700px) 300px, 560px" fetchpriority="high" />
 <style>
   /* Fontes locais (SIL OFL 1.1): Archivo (títulos) e Manrope (texto) */
   @font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/archivo-latin-600-normal.woff2') format('woff2')}
@@ -94,10 +100,9 @@
   @font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/manrope-latin-700-normal.woff2') format('woff2')}
   @font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/manrope-latin-800-normal.woff2') format('woff2')}
 </style>
-<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}})();</script>
-<script defer src="vendor/gsap.min.js"></script>
-<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('anim');});});}}catch(e){}})();</script>
 <script defer src="js/scroll.js"></script>
+<script defer src="js/catalog.js"></script>
 
 <style>
   :root{
@@ -115,7 +120,7 @@
     --ink:#14211b;
     --ink-2:#46564d;
     --line:#dde3dc;
-    --wa:#00BF62;
+    --wa:#1D6233;
     --wa-dark:#15502b;
     --radius:20px;
     --shadow:0 18px 44px rgba(7,39,29,.14);
@@ -151,7 +156,7 @@
   /* ---------- header ---------- */
   header.site{position:fixed;left:0;right:0;top:0;z-index:50;background:transparent;padding-top:14px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
   header.site.hdr-hide{transform:translateY(-130%)}
-  .nav{display:flex;align-items:center;gap:22px;width:calc(100% - 32px);padding:9px 10px 9px 18px;border-radius:18px;background:rgba(5,46,25,.82);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(144,173,92,.22);box-shadow:0 14px 40px rgba(0,0,0,.24);transition:background .35s ease,box-shadow .35s ease}
+  .nav{display:flex;align-items:center;gap:22px;width:calc(100% - 32px);padding:9px 10px 9px 18px;border-radius:18px;background:rgba(5,46,25,.95);border:1px solid rgba(144,173,92,.22);box-shadow:0 14px 40px rgba(0,0,0,.24);transition:background .35s ease,box-shadow .35s ease}
   header.site.hdr-scrolled .nav{background:rgba(5,46,25,.93);box-shadow:0 18px 46px rgba(0,0,0,.34)}
   .brand{display:flex;align-items:center;margin-right:auto;text-decoration:none}
   .brand .logo{height:46px;width:auto;display:block}
@@ -223,13 +228,13 @@
 
   /* selo giratório + pills de vidro na hero */
   .hero-seal{position:absolute;top:-30px;right:-14px;width:132px;height:132px;display:block;text-decoration:none;filter:drop-shadow(0 12px 26px rgba(3,61,29,.3));z-index:3}
-  .hero-seal .seal-ring{display:block;width:100%;height:100%;animation:seal-spin 18s linear infinite}
+  .hero-seal .seal-ring{display:block;width:100%;height:100%}
   .hero-seal .seal-core{position:absolute;inset:0;display:grid;place-items:center}
   .hero-seal .seal-core img{width:66px;height:auto;display:block}
   .hero-seal:hover .seal-ring{animation-play-state:paused}
   @keyframes seal-spin{to{transform:rotate(360deg)}}
   .hero-badges{position:absolute;left:-18px;bottom:28px;display:flex;flex-direction:column;gap:10px;max-width:272px;z-index:2}
-  .glass-pill{display:flex;align-items:center;gap:11px;background:rgba(5,46,25,.68);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(144,173,92,.3);border-radius:14px;padding:11px 15px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+  .glass-pill{display:flex;align-items:center;gap:11px;background:rgba(5,46,25,.9);border:1px solid rgba(144,173,92,.3);border-radius:14px;padding:11px 15px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.24)}
   .glass-pill .gp-ico{width:38px;height:38px;flex:none;border-radius:11px;background:rgba(0,191,98,.92);color:#033D1D;display:grid;place-items:center}
   .glass-pill .gp-ico svg{width:20px;height:20px}
   .glass-pill .gp-txt{font-size:.9rem;font-weight:600;line-height:1.25}
@@ -239,7 +244,7 @@
   @media (prefers-reduced-motion:reduce){ .hero-seal .seal-ring{animation:none} }
 
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 0 52px}
-  @media (max-width:820px){ .stats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:820px){ .stats{grid-template-columns:repeat(2,1fr);padding:0 0 36px} }
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
   .stat b{font-family:"Archivo";font-size:1.28rem;font-weight:900;color:var(--green-800);display:block;line-height:1.1}
   .stat span{font-size:.83rem;font-weight:700;color:var(--ink-2)}
@@ -252,7 +257,7 @@
 
   /* ---------- sections ---------- */
   section{padding:72px 0}
-  @media (max-width:640px){ section{padding:52px 0} }
+  @media (max-width:640px){ section{padding:36px 0} }
   .sec-head{max-width:640px;margin-bottom:34px}
   .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
   .sec-head h2{font-size:clamp(1.65rem,3.4vw,2.3rem);font-weight:900}
@@ -278,13 +283,14 @@
   @media (max-width:1020px){ .hl-grid{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:520px){ .hl-grid{grid-template-columns:1fr} }
   .prod{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
-  .prod .ph{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+  .prod .ph{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);position:relative}
+  .prod .ph-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#e8ece6;color:#b0b8ac}
   .prod .ph img{width:100%;height:100%;object-fit:cover}
   .prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
   .prod .chip{align-self:flex-start;background:var(--gold-soft);color:#7a5a12;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
   
   .prod h3{font-size:1.02rem;font-weight:800}
-  .prod p{font-size:.88rem;color:var(--ink-2);flex:1}
+  .prod p{font-size:.88rem;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .prod a{margin-top:12px}
 
   /* loja (catalogo com filtro) */
@@ -304,7 +310,7 @@
   .prod[hidden]{display:none!important}
   .store-note{margin-top:26px;font-size:.95rem;color:var(--ink-2)}
   .store-note a{color:var(--green-800);font-weight:700;text-decoration:underline}
-  .prod-actions{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .prod-actions{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px}
   .prod-actions .btn{margin-top:0;width:100%}
 
   /* modal de detalhes do produto */
@@ -363,8 +369,9 @@
     background:conic-gradient(from var(--sa), transparent 0deg 250deg, #00BF62 310deg, #90AD5C 338deg, transparent 360deg);
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;
     mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
-    animation:step-border 6s linear infinite;
+    animation:step-border 6s linear infinite;animation-play-state:paused;
   }
+  .step.in-view::before{animation-play-state:running}
   @keyframes step-border{to{--sa:360deg}}
   .steps .step:nth-child(2)::before{animation-delay:-2s}
   .steps .step:nth-child(3)::before{animation-delay:-4s}
@@ -446,7 +453,7 @@
   .entrega-addr svg{flex:none;margin-top:1px}
   .entrega-addr strong{color:var(--ink);font-weight:700}
   /* mapa */
-  .entrega-mapa-col{flex:1 1 420px;min-width:0;position:relative}
+  .entrega-mapa-col{flex:1 1 420px;min-width:0;position:relative;overflow:hidden}
   .entrega-mapa-frame{position:relative;width:100%;aspect-ratio:600/560;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
   .e-mapa-img{position:absolute;inset:0;width:100%;height:100%;display:block}
   .e-ponto{position:absolute;width:0;height:0}
@@ -457,8 +464,11 @@
   .e-balao b{font-size:10px;color:var(--green-900);font-family:"Archivo",sans-serif;font-weight:700}
   .e-escala{position:absolute;left:14px;bottom:12px;font-size:11px;color:var(--ink-2);background:rgba(255,255,255,.8);padding:3px 8px;border-radius:6px}
   /* mascote */
-  .entrega-mascote{position:absolute;right:-16px;bottom:-32px;width:36%;aspect-ratio:900/1003;object-fit:cover;object-position:50% 87.4%;display:block}
-  @media (max-width:640px){.entrega-mascote{width:40%;right:-6px;bottom:-18px}}
+  .entrega-mascote{display:none}
+  @media (max-width:768px){
+    .entrega-wrap{flex-direction:column;gap:28px}
+    .entrega-txt,.entrega-mapa-col{flex:1 1 100%}
+  }
 
   /* faq */
   .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
@@ -501,9 +511,10 @@
   footer{padding:44px 0 40px;color:var(--ink-2);font-size:.9rem}
   footer .foot-contact-item{display:flex;align-items:flex-start;gap:8px}
   footer .foot-contact-item svg{width:16px;height:16px;flex:none;margin-top:3px;stroke:var(--green-600);fill:none;stroke-width:2}
+  footer .foot-contact-item a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
   @media (max-width:820px){ .foot-grid{grid-template-columns:1fr} }
-  footer h4{font-family:"Archivo";color:var(--ink);font-size:.95rem;margin:0 0 12px}
+  footer h3{font-family:"Archivo";color:var(--ink);font-size:.95rem;margin:0 0 12px}
   footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   footer a{text-decoration:none;font-weight:600}
   footer a:hover{color:var(--green-700, var(--green-600))}
@@ -544,12 +555,13 @@
   /* ---------- faixa de categorias ---------- */
   @keyframes marquee-left{to{transform:translateX(-50%)}}
   .ticker{position:relative;z-index:5;overflow:hidden;background:#00BF62;color:#033D1D;padding:16px 0;transform:rotate(-1.2deg);width:102%;margin:22px -1%}
-  .ticker-track{display:flex;align-items:center;width:max-content;animation:marquee-left 32s linear infinite;font-family:"Archivo",sans-serif;font-weight:900;font-size:24px;white-space:nowrap}
+  .ticker-track{display:flex;align-items:center;width:max-content;animation:marquee-left 32s linear infinite;animation-play-state:paused;font-family:"Archivo",sans-serif;font-weight:900;font-size:24px;white-space:nowrap}
+  .ticker.in-view .ticker-track{animation-play-state:running}
   .ticker-track span{padding:0 22px}
   .ticker-track svg{flex:none;width:22px;height:22px}
   .ticker:hover .ticker-track{animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){ .ticker-track{animation:none} }
-  @media (max-width:640px){ .ticker{margin:14px 0} .ticker-track{font-size:18px} .ticker-track span{padding:0 14px} }
+  @media (max-width:640px){ .ticker{margin:14px -1%} .ticker-track{font-size:18px} .ticker-track span{padding:0 14px} }
 
   /* ---------- Instagram / reels ---------- */
   .insta{background:var(--green-900);color:#e7f3ea}
@@ -562,7 +574,8 @@
   .reel{position:relative;flex:0 0 calc((100% - 48px)/4);aspect-ratio:9/16;margin:0;border-radius:18px;overflow:hidden;background:#022E16;border:1px solid rgba(144,173,92,.26);scroll-snap-align:start;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
   @container site (max-width:700px){.reel{flex:0 0 calc((100% - 16px)/2)}}
   .reel:hover{transform:translateY(-6px);border-color:var(--green-500);box-shadow:0 18px 38px -16px rgba(0,0,0,.6)}
-  .reel video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;transition:transform .5s ease}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;transition:transform .5s ease;touch-action:pan-x}
+  .reel{touch-action:pan-x}
   .reel:hover video{transform:scale(1.05)}
   .reel-play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;border:0;background:rgba(0,191,98,.94);color:#033D1D;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .18s ease,opacity .2s ease,box-shadow .18s ease}
   .reel-play svg{width:24px;height:24px;margin-left:3px}
@@ -615,24 +628,34 @@
   .foot-logo{margin-bottom:14px}
   .foot-logo svg{height:50px;width:auto;display:block}
 
+  /* ---------- desempenho: pular render de seções fora da tela ---------- */
+  .ticker,.store,.cred,#loja,.insta,#entrega,#faq,.reviews,#visite,footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+
+  /* ---------- reveals ao rolar (IntersectionObserver + transição CSS) ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+  .reveal.reveal-x{transform:translateX(-34px)}
+  .reveal.revealed{opacity:1;transform:none;will-change:auto}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+
   /* ---------- scrollytelling: entrada do hero (CSS, à prova de falha) ---------- */
   @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes heroSlide{from{transform:translateY(22px)}to{transform:none}}
   @keyframes heroPop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
-  .anim .hero .pill{animation:heroUp .7s .05s both cubic-bezier(.16,1,.3,1)}
-  .anim .hero h1{animation:heroUp .85s .15s both cubic-bezier(.16,1,.3,1)}
-  .anim .hero .lead{animation:heroUp .85s .3s both cubic-bezier(.16,1,.3,1)}
-  .anim .hero-ctas{animation:heroUp .8s .42s both cubic-bezier(.16,1,.3,1)}
-  .anim .hero-points li{animation:heroUp .7s both cubic-bezier(.16,1,.3,1)}
+  .anim .hero .pill{animation:heroSlide .7s .05s both cubic-bezier(.16,1,.3,1)}
+  .anim .hero h1{animation:heroSlide .85s .15s both cubic-bezier(.16,1,.3,1)}
+  .anim .hero .lead{animation:heroSlide .85s .3s both cubic-bezier(.16,1,.3,1)}
+  .anim .hero-ctas{animation:heroSlide .8s .42s both cubic-bezier(.16,1,.3,1)}
+  .anim .hero-points li{animation:heroSlide .7s both cubic-bezier(.16,1,.3,1)}
   .anim .hero-points li:nth-child(1){animation-delay:.52s}
   .anim .hero-points li:nth-child(2){animation-delay:.6s}
   .anim .hero-points li:nth-child(3){animation-delay:.68s}
-  .anim .hero-media .frame{animation:heroUp 1s .2s both cubic-bezier(.16,1,.3,1)}
-  .anim .hero-seal{animation:heroPop .7s .72s both cubic-bezier(.34,1.56,.64,1)}
-  .anim .hero-badges .glass-pill{animation:heroUp .7s both cubic-bezier(.16,1,.3,1)}
+  .anim .hero-media .frame{animation:heroSlide 1s .2s cubic-bezier(.16,1,.3,1)}
+  .anim .hero-seal{animation:heroPop .7s .72s forwards cubic-bezier(.34,1.56,.64,1)}
+  .anim .hero-badges .glass-pill{animation:heroSlide .7s both cubic-bezier(.16,1,.3,1)}
   .anim .hero-badges .glass-pill:nth-child(1){animation-delay:.62s}
   .anim .hero-badges .glass-pill:nth-child(2){animation-delay:.74s}
   .anim .hero-badges .glass-pill:nth-child(3){animation-delay:.86s}
-  .anim .stats .stat{animation:heroUp .7s both cubic-bezier(.16,1,.3,1)}
+  .anim .stats .stat{animation:heroSlide .7s both cubic-bezier(.16,1,.3,1)}
   .anim .stats .stat:nth-child(1){animation-delay:.3s}
   .anim .stats .stat:nth-child(2){animation-delay:.38s}
   .anim .stats .stat:nth-child(3){animation-delay:.46s}
@@ -768,7 +791,7 @@
 
         <div class="hero-media">
           <div class="frame">
-            <img src="img/fachada-mascote-crediario-uniao-natal.webp" alt="Fachada da loja Crediário União no Pajuçara, Zona Norte de Natal/RN, com o mascote da loja" width="880" height="1173" fetchpriority="high" />
+            <img src="img/fachada-mascote-crediario-uniao-natal.webp" srcset="img/fachada-mascote-crediario-uniao-natal-600.webp 600w, img/fachada-mascote-crediario-uniao-natal.webp 880w" sizes="(max-width:700px) 300px, 560px" alt="Fachada da loja Crediário União no Pajuçara, Zona Norte de Natal/RN, com o mascote da loja" width="880" height="1173" fetchpriority="high" />
           </div>
           <a class="hero-seal" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conhecer%20as%20ofertas%20do%20Credi%C3%A1rio%20Uni%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="Crediário União, tudo para sua casa: falar no WhatsApp">
             <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#00BF62"></circle><defs><path id="selo-circulo" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1 -156 0"></path></defs><text fill="#033D1D" font-family="Archivo, sans-serif" font-size="17" font-weight="800"><textPath href="#selo-circulo" textLength="486" lengthAdjust="spacing">CREDIÁRIO UNIÃO • TUDO PARA SUA CASA •</textPath></text></svg>
@@ -812,216 +835,6 @@
         <button type="button" class="chip-filter" data-filter="cozinha" aria-pressed="false">Cozinha</button>
       </div>
       <div class="store-grid" id="store-grid">
-        <article class="prod" data-cat="cozinha">
-          <div class="ph">
-            <img src="img/produtos/armario-cozinha-branco.webp" alt="Armário de cozinha branco à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Armário de cozinha branco</h3>
-            <p>Kit de cozinha branco, com portas e amplo espaço para organizar tudo.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="1">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20branco%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha">
-          <div class="ph">
-            <img src="img/produtos/armario-cozinha-ripado.webp" alt="Armário de cozinha ripado à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Armário de cozinha ripado</h3>
-            <p>Acabamento ripado moderno, com nichos e muito espaço de armazenamento.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="2">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20ripado%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha" data-top="1">
-          <div class="ph">
-            <img src="img/produtos/cozinha-modulada-completa.webp" alt="Cozinha modulada completa à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Cozinha modulada completa</h3>
-            <p>Cozinha modulada completa, com portas de vidro e puxadores dourados.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="3">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Cozinha%20modulada%20completa%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha">
-          <div class="ph">
-            <img src="img/produtos/armario-cozinha-silva.webp" alt="Armário de cozinha Silva à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Armário de cozinha Silva</h3>
-            <p>Armário amplo com adega e nichos para deixar tudo à mão.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="4">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20Silva%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha">
-          <div class="ph">
-            <img src="img/produtos/armario-cozinha-microondas.webp" alt="Armário de cozinha com micro-ondas à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Armário de cozinha com micro-ondas</h3>
-            <p>Com nicho para o micro-ondas e bastante espaço para organizar.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="5">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20com%20micro-ondas%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha" data-top="1">
-          <div class="ph">
-            <img src="img/produtos/cozinha-completa-branco-preto.webp" alt="Cozinha completa branco e preto à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Cozinha completa branco e preto</h3>
-            <p>Cozinha completa em branco e preto, com portas de vidro e puxadores.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="6">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Cozinha%20completa%20branco%20e%20preto%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha">
-          <div class="ph">
-            <img src="img/produtos/cozinha-modulada-grafite.webp" alt="Cozinha modulada grafite à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Cozinha modulada grafite</h3>
-            <p>Tom grafite moderno, com espaço planejado para a geladeira.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="7">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Cozinha%20modulada%20grafite%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="cozinha">
-          <div class="ph">
-            <img src="img/produtos/armario-cozinha-adega.webp" alt="Armário de cozinha com adega à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Cozinha</span>
-            <h3>Armário de cozinha com adega</h3>
-            <p>Com adega e prateleiras, prático para o dia a dia da cozinha.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="8">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20com%20adega%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="sala" data-top="1">
-          <div class="ph">
-            <img src="img/produtos/home-tv-com-rack.webp" alt="Home para TV com rack à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Sala</span>
-            <h3>Home para TV com rack</h3>
-            <p>Painel e rack com rodízios, prático para montar a sala da TV.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="9">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Home%20para%20TV%20com%20rack%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="sala">
-          <div class="ph">
-            <img src="img/produtos/home-theater-ripado.webp" alt="Home theater com painel ripado à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Sala</span>
-            <h3>Home theater com painel ripado</h3>
-            <p>Painel ripado com nichos para a TV ficar em destaque.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="10">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Home%20theater%20com%20painel%20ripado%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="sala">
-          <div class="ph">
-            <img src="img/produtos/painel-suspenso-tv.webp" alt="Painel suspenso para TV à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Sala</span>
-            <h3>Painel suspenso para TV</h3>
-            <p>Painel suspenso com bancada, visual leve e moderno para a sala.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="11">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Painel%20suspenso%20para%20TV%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="quarto" data-top="1">
-          <div class="ph">
-            <img src="img/produtos/guarda-roupa-casal-espelho.webp" alt="Guarda-roupa de casal com espelho à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Quarto</span>
-            <h3>Guarda-roupa de casal com espelho</h3>
-            <p>Guarda-roupa espaçoso, com espelho e muitas divisórias.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="12">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Guarda-roupa%20de%20casal%20com%20espelho%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="quarto">
-          <div class="ph">
-            <img src="img/produtos/comoda-espelho-guarda-roupa.webp" alt="Cômoda com espelho e guarda-roupa à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Quarto</span>
-            <h3>Cômoda com espelho e guarda-roupa</h3>
-            <p>Conjunto de cômoda com espelho e guarda-roupa para o quarto.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="13">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20C%C3%B4moda%20com%20espelho%20e%20guarda-roupa%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="quarto">
-          <div class="ph">
-            <img src="img/produtos/comoda-5-gavetas.webp" alt="Cômoda com 5 gavetas à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Quarto</span>
-            <h3>Cômoda com 5 gavetas</h3>
-            <p>Cômoda ampla com 5 gavetas e portas, para organizar o quarto todo.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="14">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20C%C3%B4moda%20com%205%20gavetas%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
-        <article class="prod" data-cat="quarto" data-top="1">
-          <div class="ph">
-            <img src="img/produtos/comoda-4-gavetas.webp" alt="Cômoda com 4 gavetas à venda no Crediário União, Pajuçara, Natal/RN" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="chip">Quarto</span>
-            <h3>Cômoda com 4 gavetas</h3>
-            <p>Cômoda com 4 gavetas e porta, acabamento brilhante e elegante.</p>
-            <div class="prod-actions">
-              <button type="button" class="btn btn-ghost btn-sm prod-detail" data-id="15">Detalhes</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20C%C3%B4moda%20com%204%20gavetas%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ico-wa"></use></svg> Tenho interesse</a>
-            </div>
-          </div>
-        </article>
       </div>
       <div class="load-more-wrap"><button type="button" class="btn btn-ghost load-more" id="load-more" hidden>Carregar mais produtos</button></div>
       <p class="store-note">Fale com a gente no <a href="https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20um%20produto%20espec%C3%ADfico%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener noreferrer">WhatsApp</a> para confirmar cores, medidas, disponibilidade e condições de pagamento.</p>
@@ -1043,7 +856,7 @@
       </div>
     </div>
   </div>
-  <script type="application/json" id="produtos-data">[{"id":"1","nome":"Armário de cozinha branco","chip":"Cozinha","img":"img/produtos/armario-cozinha-branco.webp","longa":"Kit de cozinha compacto e branco, com portas e gavetas para louças, mantimentos e utensílios. Tampo preto resistente e acabamento liso, fácil de limpar. Ótimo para cozinhas pequenas e apartamentos.","specs":[["Largura","1,05 m"],["Altura","1,72 m"],["Profundidade","0,38 m"],["Peso","48 kg"],["Material","MDP"],["Cor","Branco"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20branco%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"2","nome":"Armário de cozinha ripado","chip":"Cozinha","img":"img/produtos/armario-cozinha-ripado.webp","longa":"Armário de cozinha com frente ripada em tom amadeirado e visual moderno. Portas de correr na parte superior, nichos abertos e gavetas amplas, muito espaço sem abrir mão do estilo.","specs":[["Largura","1,20 m"],["Altura","1,80 m"],["Profundidade","0,40 m"],["Peso","55 kg"],["Material","MDP"],["Cor","Freijó e Off-white"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20ripado%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"3","nome":"Cozinha modulada completa","chip":"Cozinha","img":"img/produtos/cozinha-modulada-completa.webp","longa":"Cozinha modulada completa com portas de vidro, puxadores dourados e muito espaço entre aéreos e balcões. Monta de acordo com o seu ambiente. Acabamento branco que ilumina a cozinha.","specs":[["Largura (conjunto)","2,55 m"],["Altura","2,20 m"],["Profundidade","0,53 m"],["Peso","120 kg"],["Material","MDP"],["Cor","Branco"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Cozinha%20modulada%20completa%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"4","nome":"Armário de cozinha Silva","chip":"Cozinha","img":"img/produtos/armario-cozinha-silva.webp","longa":"Armário de cozinha amplo com adega para garrafas, nichos para temperos e espaço reservado para o micro-ondas. Off-white combinado com madeira, para um visual aconchegante.","specs":[["Largura","1,55 m"],["Altura","1,90 m"],["Profundidade","0,42 m"],["Peso","62 kg"],["Material","MDP"],["Cor","Off-white e Madeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20Silva%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"5","nome":"Armário de cozinha com micro-ondas","chip":"Cozinha","img":"img/produtos/armario-cozinha-microondas.webp","longa":"Armário com nicho dedicado ao micro-ondas e bastante espaço fechado para louças e mantimentos. Frente ripada e off-white, com puxadores discretos.","specs":[["Largura","1,40 m"],["Altura","1,85 m"],["Profundidade","0,40 m"],["Peso","58 kg"],["Material","MDP"],["Cor","Off-white e Madeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20com%20micro-ondas%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"6","nome":"Cozinha completa branco e preto","chip":"Cozinha","img":"img/produtos/cozinha-completa-branco-preto.webp","longa":"Cozinha completa em branco e preto, com portas de vidro, puxadores dourados e armários aéreos e de chão. Visual sofisticado e espaço para equipar a cozinha inteira.","specs":[["Largura (conjunto)","2,60 m"],["Altura","2,10 m"],["Profundidade","0,53 m"],["Peso","115 kg"],["Material","MDP"],["Cor","Branco e Preto"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Cozinha%20completa%20branco%20e%20preto%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"7","nome":"Cozinha modulada grafite","chip":"Cozinha","img":"img/produtos/cozinha-modulada-grafite.webp","longa":"Cozinha modulada em tom grafite com detalhes amadeirados, moderna e elegante. Espaço planejado para a geladeira e armários de chão e aéreos para organizar tudo.","specs":[["Largura (conjunto)","2,40 m"],["Altura","2,05 m"],["Profundidade","0,52 m"],["Peso","110 kg"],["Material","MDP"],["Cor","Grafite e Madeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Cozinha%20modulada%20grafite%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"8","nome":"Armário de cozinha com adega","chip":"Cozinha","img":"img/produtos/armario-cozinha-adega.webp","longa":"Armário de cozinha com adega para garrafas, prateleiras abertas e portas que escondem a bagunça. Off-white com madeira, prático para o dia a dia.","specs":[["Largura","1,48 m"],["Altura","1,88 m"],["Profundidade","0,40 m"],["Peso","60 kg"],["Material","MDP"],["Cor","Off-white e Madeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Arm%C3%A1rio%20de%20cozinha%20com%20adega%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"9","nome":"Home para TV com rack","chip":"Sala","img":"img/produtos/home-tv-com-rack.webp","longa":"Home para TV com painel e rack sobre rodízios, fácil de posicionar na sala. Suporta TVs grandes e traz prateleiras e portas para esconder os aparelhos. Acabamento madeirado com off-white.","specs":[["Largura","1,80 m"],["Altura","1,80 m"],["Profundidade","0,35 m"],["Peso","55 kg"],["Suporta TV até","65\""],["Cor","Madeirado e Off-white"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Home%20para%20TV%20com%20rack%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"10","nome":"Home theater com painel ripado","chip":"Sala","img":"img/produtos/home-theater-ripado.webp","longa":"Home theater com painel ripado, iluminação embutida e nichos para decoração. A TV ganha destaque e o rack sobre rodízios organiza os aparelhos. Visual moderno para a sala.","specs":[["Largura","1,80 m"],["Altura","1,90 m"],["Profundidade","0,35 m"],["Peso","58 kg"],["Suporta TV até","60\""],["Cor","Madeirado e Off-white"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Home%20theater%20com%20painel%20ripado%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"11","nome":"Painel suspenso para TV","chip":"Sala","img":"img/produtos/painel-suspenso-tv.webp","longa":"Painel suspenso para TV com bancada flutuante e detalhe ripado. Visual leve que valoriza a parede e deixa o chão livre. Espaço para aparelhos e um toque de decoração.","specs":[["Largura","1,80 m"],["Altura","1,30 m"],["Profundidade","0,32 m"],["Peso","42 kg"],["Suporta TV até","60\""],["Cor","Madeirado e Off-white"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Painel%20suspenso%20para%20TV%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"12","nome":"Guarda-roupa de casal com espelho","chip":"Quarto","img":"img/produtos/guarda-roupa-casal-espelho.webp","longa":"Guarda-roupa de casal espaçoso, com espelho central, muitas portas, gavetas e cabideiros. Organiza as roupas de toda a família com sobra de espaço. Acabamento madeirado com off-white.","specs":[["Largura","2,00 m"],["Altura","2,10 m"],["Profundidade","0,55 m"],["Peso","95 kg"],["Portas e gavetas","6 portas, 3 gavetas"],["Cor","Madeirado e Off-white"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Guarda-roupa%20de%20casal%20com%20espelho%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"13","nome":"Cômoda com espelho e guarda-roupa","chip":"Quarto","img":"img/produtos/comoda-espelho-guarda-roupa.webp","longa":"Conjunto de cômoda com espelho e guarda-roupa, prático para completar o quarto. Gavetas amplas e portas para organizar roupas e acessórios no mesmo móvel.","specs":[["Largura (conjunto)","1,30 m"],["Altura","1,80 m"],["Profundidade","0,40 m"],["Peso","58 kg"],["Material","MDP"],["Cor","Amadeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20C%C3%B4moda%20com%20espelho%20e%20guarda-roupa%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"14","nome":"Cômoda com 5 gavetas","chip":"Quarto","img":"img/produtos/comoda-5-gavetas.webp","longa":"Cômoda ampla com 5 gavetas e portas, muito espaço para roupas e enxoval. Puxadores de madeira e acabamento off-white que combina com qualquer quarto.","specs":[["Largura","1,05 m"],["Altura","0,88 m"],["Profundidade","0,42 m"],["Peso","42 kg"],["Gavetas e portas","5 gavetas, 2 portas"],["Cor","Off-white e Madeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20C%C3%B4moda%20com%205%20gavetas%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"},{"id":"15","nome":"Cômoda com 4 gavetas","chip":"Quarto","img":"img/produtos/comoda-4-gavetas.webp","longa":"Cômoda com 4 gavetas e porta, acabamento brilhante e elegante. Organiza o quarto com estilo e aproveita bem o espaço. Pés de madeira que dão um charme a mais.","specs":[["Largura","1,00 m"],["Altura","0,92 m"],["Profundidade","0,40 m"],["Peso","40 kg"],["Gavetas e porta","4 gavetas, 1 porta"],["Cor","Off-white brilhante e Madeirado"]],"wa":"https://wa.me/5584998420036?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20C%C3%B4moda%20com%204%20gavetas%20(vi%20no%20site).%20Pode%20me%20passar%20mais%20detalhes%3F"}]</script>
+  <script type="application/json" id="produtos-data">[]</script>
 
   <script type="application/ld+json">
   {
@@ -1220,7 +1033,7 @@
             <input id="entrega-bairro" type="search" autocomplete="off" placeholder="Ex.: Pajuçara, Parnamirim…">
           </div>
         </div>
-        <div class="bairro-chips" id="bairro-chips" aria-label="Sugestões de bairros"></div>
+        <div class="bairro-chips" id="bairro-chips" role="group" aria-label="Sugestões de bairros"></div>
         <div class="entrega-resultado entrega-resultado--ok" id="entrega-ok" role="status" hidden>
           <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--green-800)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
           <div><strong>Sim! Entregamos em <span id="entrega-ok-nome"></span></strong><span id="entrega-ok-tipo"></span></div>
@@ -1246,7 +1059,7 @@
 
           <div class="e-escala">Mapa ilustrativo, fora de escala</div>
         </div>
-        <img class="entrega-mascote" src="img/crediario-uniao-mascote.png" alt="Mascote da Crediário União com a picape de entrega" width="900" height="1600" loading="lazy">
+
       </div>
     </div>
   </section>
@@ -1404,7 +1217,7 @@
         <p>Loja de móveis e eletros no Pajuçara, Zona Norte de Natal/RN. Crediário próprio, até 10x sem juros no cartão, entrega e montagem grátis, conforme condições.<br /><strong style="color:var(--ink)">Seu sonho mais perto de você!</strong></p>
       </div>
       <div>
-        <h4>Navegue</h4>
+        <h3>Navegue</h3>
         <ul>
           <li><a href="#produtos">Produtos</a></li>
           <li><a href="#crediario">Crediário e simulador</a></li>
@@ -1413,7 +1226,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contato</h4>
+        <h3>Contato</h3>
         <ul>
           <li class="foot-contact-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Av. Moema Tinoco da Cunha Lima, 3175<br>Pajuçara · Natal/RN</span></li>
           <li class="foot-contact-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .37 2 .72 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.35 1.9.6 2.9.72a2 2 0 0 1 1.6 2.03Z"/></svg><a href="tel:+5584998420036">(84) 99842-0036</a></li>
@@ -1435,7 +1248,9 @@
 </a>
 
 <script>
-(function(){
+(async function(){
+  var __y=function(){return new Promise(function(r){ setTimeout(r,0); });};
+  await __y();
   // ---- Simulador de parcelas (cartão, sem juros) ----
   var valorInput = document.getElementById('sim-valor');
   var out = document.getElementById('sim-out');
@@ -1467,6 +1282,7 @@
   });
   update();
 
+  await __y();
   // ---- Menu sanduíche (mobile) ----
   var mb = document.querySelector('.menu-btn');
   var mn = document.getElementById('mobile-nav');
@@ -1498,6 +1314,7 @@
     onScroll();
   }
 
+  await __y();
   // ---- Reels do Instagram (play/pausa, um por vez) ----
   var reels = Array.prototype.slice.call(document.querySelectorAll('#instagram .reel'));
   reels.forEach(function(reel){
@@ -1517,7 +1334,9 @@
     vid.addEventListener('ended', function(){ reel.classList.remove('is-playing'); });
   });
 
-  // ---- Carrossel de reels (setas + bullets) ----
+  await __y();
+  // ---- Carrossel de reels (setas + bullets) — só inicia perto da viewport ----
+  function __initCarousel(){
   try {
     var rCar = document.querySelector('.reel-carousel');
     var rTrack = document.querySelector('#instagram .ig-reels');
@@ -1572,7 +1391,16 @@
       rSync();
     }
   } catch(e) { /* carrossel de reels é progressivo */ }
+  }
+  (function(){
+    var sec = document.getElementById('instagram');
+    if (sec && 'IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ cio.disconnect(); __initCarousel(); } }, { rootMargin: '400px 0px' });
+      cio.observe(sec);
+    } else { __initCarousel(); }
+  })();
 
+  await __y();
   // ---- Status aberto/fechado + destaque do dia ----
   try {
     var now = new Date();
@@ -1593,6 +1421,7 @@
     });
   } catch(e) { /* status é progressivo, sem problema se falhar */ }
 
+  await __y();
   // ---- Filtro de produtos + "carregar mais" no mobile ----
   try {
     var storeFilter = document.querySelector('.store-filter');
@@ -1641,6 +1470,7 @@
     }
   } catch(e) { /* filtro é progressivo, sem problema se falhar */ }
 
+  await __y();
   // ---- Modal de detalhes do produto ----
   try {
     var pm = document.getElementById('prod-modal');
@@ -1717,7 +1547,9 @@
     }
   } catch(e) { /* modal é um extra; nunca deve quebrar a página */ }
 
-  // ---- Consulta de bairro / entrega ----
+  await __y();
+  // ---- Consulta de bairro / entrega — só monta perto da viewport ----
+  function __initEntrega(){
   try {
     var ENTREGA_LOCAIS = [
       // Zona Norte
@@ -1839,6 +1671,27 @@
     }
     entregaRender('');
   } catch(e) { /* entrega section is progressive */ }
+  }
+  (function(){
+    var sec = document.getElementById('entrega');
+    if (sec && 'IntersectionObserver' in window) {
+      var eio = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ eio.disconnect(); __initEntrega(); } }, { rootMargin: '500px 0px' });
+      eio.observe(sec);
+    } else { __initEntrega(); }
+  })();
+
+  await __y();
+  // ---- Pausa animações decorativas fora da tela (libera a thread principal) ----
+  try {
+    if ('IntersectionObserver' in window) {
+      var decoIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ en.target.classList.toggle('in-view', en.isIntersecting); });
+      }, { rootMargin: '120px 0px' });
+      document.querySelectorAll('.ticker, .step').forEach(function(el){ decoIO.observe(el); });
+    } else {
+      document.querySelectorAll('.ticker, .step').forEach(function(el){ el.classList.add('in-view'); });
+    }
+  } catch(e) { /* animações decorativas são um extra */ }
 })();
 </script>
 </body>

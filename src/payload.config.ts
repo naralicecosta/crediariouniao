@@ -1,9 +1,5 @@
-import path from 'path'
-import { fileURLToPath } from 'url'
 import { buildConfig } from 'payload'
-import sharp from 'sharp'
-import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { s3Storage } from '@payloadcms/storage-s3'
 
 import { Products } from './collections/Products'
@@ -13,8 +9,7 @@ import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { StoreInfo } from './globals/StoreInfo'
 
-const filename = fileURLToPath(import.meta.url)
-const dirname = path.dirname(filename)
+const isProd = process.env.NODE_ENV === 'production'
 
 export default buildConfig({
   admin: {
@@ -27,35 +22,45 @@ export default buildConfig({
   collections: [Products, Categories, FAQ, Media, Users],
   globals: [StoreInfo],
 
-  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET ?? 'dev-secret-troque-em-producao',
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL ?? 'http://localhost:3000',
 
-  secret: process.env.PAYLOAD_SECRET || '',
-
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  auth: {
+    passwordHashIterations: 100000,
   },
 
-  db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URI || '',
+  typescript: {
+    outputFile: 'src/payload-types.ts',
+  },
+
+  db: sqliteAdapter({
+    client: {
+      url: process.env.TURSO_DATABASE_URL
+        ? process.env.TURSO_DATABASE_URL
+        : 'file:crediario-dev.db',
+      authToken: process.env.TURSO_AUTH_TOKEN || undefined,
     },
   }),
-
-  sharp,
 
   plugins: [
     s3Storage({
       collections: { media: true },
-      bucket: process.env.R2_BUCKET || '',
+      bucket: process.env.R2_BUCKET ?? 'crediariouniao-media',
       config: {
         credentials: {
-          accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
-          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
+          accessKeyId: process.env.R2_ACCESS_KEY_ID ?? '',
+          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY ?? '',
         },
+        endpoint: process.env.R2_ENDPOINT ?? '',
         region: 'auto',
-        endpoint: process.env.R2_ENDPOINT || '',
         forcePathStyle: true,
       },
     }),
   ],
+
+  upload: {
+    limits: { fileSize: 10_000_000 },
+  },
+
+  graphQL: { disable: true },
 })

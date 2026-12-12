@@ -1,7 +1,0 @@
-# Publica o site estático (pasta site/) no Cloudflare.
-# Sem build: apenas envia os arquivos prontos de site/.
-name = "crediariouniao"
-compatibility_date = "2024-11-01"
-
-[assets]
-directory = "./site"

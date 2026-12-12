@@ -3,7 +3,9 @@ node_modules/
 dist/
 .astro/
 .next/
+.open-next/
 src/payload-types.ts
+*.db
 
 # Ferramentas locais do Claude (inclui as skills baixadas) — NÃO vão para o GitHub
 .claude/
@@ -12,8 +14,16 @@ skills-lock.json
 # Pasta de referência (não faz parte do site)
 financeira-premium/
 
+# Credenciais e configuração sensível
+.env
+.env.*
+wrangler.toml
+
+# Estado local do Wrangler e banco de autenticação (NÃO vão para o GitHub)
+.wrangler/
+auth
+auth-wal
+
 # Logs e temporários
 *.log
 .DS_Store
-.env
-.env.*

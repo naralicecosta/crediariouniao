@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Mídia', plural: 'Mídias' },
+  access: { read: () => true },
   upload: {
     mimeTypes: ['image/webp', 'image/png', 'image/jpeg', 'image/svg+xml', 'video/mp4'],
     imageSizes: [
@@ -16,7 +17,6 @@ export const Media: CollectionConfig = {
       name: 'alt',
       label: 'Texto alternativo',
       type: 'text',
-      required: true,
     },
   ],
 }

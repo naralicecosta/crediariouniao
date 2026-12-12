@@ -1,7 +1,0 @@
----
-import { TICKER } from '../data/content.js';
-import Icon from './Icon.astro';
-// A esteira duplica a lista para o loop ficar contínuo.
-const itens = [...TICKER, ...TICKER];
----
-<div class="ticker" aria-hidden="true"><div class="ticker-track">{itens.map((palavra) => (<><span>{palavra}</span><Icon name="casinha" size={22} /></>))}</div></div>
